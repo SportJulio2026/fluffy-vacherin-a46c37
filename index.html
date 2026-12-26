@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPORTS Júlio ANALYZER</title>
+<style>
+:root{--bg:#0b1218;--panel:#14212a;--panel2:#1b2b35;--green:#36d399;--gold:#e4b84e;--muted:#9aabb6;--white:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+header{padding:16px max(16px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263741;background:#101a21;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{width:40px;height:40px;border-radius:12px;background:var(--gold);color:#111a20;display:grid;place-items:center;font-size:21px}
+small,.muted{color:var(--muted)}main{max-width:1080px;margin:24px auto;padding:0 16px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:0 0 13px}.tag{border:1px solid #32634f;color:var(--green);padding:7px 10px;border-radius:30px;font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:5px 0 15px}nav button{white-space:nowrap;background:#263943;color:#fff}nav button.active{background:var(--green);color:#082017}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--panel);border:1px solid #263943;border-radius:15px;padding:16px}.tile{min-height:132px;display:flex;flex-direction:column;justify-content:space-between}.emoji{font-size:26px}.tile b{font-size:16px}.tile p,.note{color:var(--muted);font-size:13px;line-height:1.45;margin:7px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #293a44}.row:last-child{border:0}
+button{background:var(--green);border:0;color:#082017;font-weight:700;padding:10px 13px;border-radius:9px;cursor:pointer}button.secondary{background:#293b45;color:var(--white);border:1px solid #3b505c}
+select{background:#20313b;color:#fff;border:1px solid #435660;padding:11px;border-radius:8px;width:100%;margin:6px 0}
+input[type="date"]{background:#20313b;color:#fff;border:1px solid #435660;padding:8px 10px;border-radius:8px;font-family:inherit;font-size:13px;color-scheme:dark}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none}.stat{font-size:24px;color:var(--gold);font-weight:800}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🏆</div><div>SPORTS JÚLIO ANALYZER<br><small>ANÁLISE DESPORTIVA INTELIGENTE</small></div></div><span class="tag">PROTÓTIPO V2</span></header>
+<main>
+<div class="welcome"><div><h1>Painel principal</h1><div class="muted">O teu centro de análise desportiva.</div></div><span class="tag">Demonstração</span></div>
+<nav><button class="active" onclick="show('inicio',this)">Início</button><button onclick="show('futebol',this)">⚽ Futebol</button><button onclick="show('basket',this)">🏀 Basquetebol</button><button onclick="show('comparar',this)">Comparar equipas</button></nav>
+<section id="inicio">
+<div class="grid">
+<div class="card tile"><span class="emoji">⚽</span><div><b>Futebol</b><p>Resultados, jogos e estatísticas.</p></div><button onclick="show('futebol',document.querySelectorAll('nav button')[1])">Abrir futebol</button></div>
+<div class="card tile"><span class="emoji">🏀</span><div><b>Basquetebol</b><p>Pontos e desempenho das equipas.</p></div><button onclick="show('basket',document.querySelectorAll('nav button')[2])">Abrir basquetebol</button></div>
+<div class="card tile"><span class="emoji">📊</span><div><b>Análise</b><p>Comparação e tendências estatísticas.</p></div><button onclick="show('comparar',document.querySelectorAll('nav button')[3])">Comparar</button></div>
+<div class="card tile"><span class="emoji">👤</span><div><b>Conta</b><p>Área de utilizador a desenvolver.</p></div><span class="tag">Em preparação</span></div>
+</div>
+<div class="two"><div class="card"><h2>Funcionalidades planeadas</h2><div class="row">Últimos 5 jogos <b>✓</b></div><div class="row">Últimos 10 jogos <b>PRO</b></div><div class="row">Jogos ao vivo <b>Por ligar</b></div></div><div class="card"><h2>Planos</h2><div class="row">Grátis <b>0 Kz</b></div><div class="row">Premium <b>PRO</b></div><p class="note">Pagamentos ainda desactivados.</p></div></div>
+</section>
+<section id="futebol" class="hidden">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+<div><h2 style="margin:0 0 4px">⚽ Centro de futebol</h2><p class="muted" style="margin:0">Resultados e jogos em tempo real via API-Football.</p></div>
+<span class="tag" id="football-source-tag">API-Football</span>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #293a44">
+<button type="button" id="btn-live" class="secondary" onclick="setFootballFilter('live')">🔴 Ao vivo</button>
+<button type="button" id="btn-today" onclick="setFootballFilter('today')">📅 Jogos de hoje</button>
+<input type="date" id="football-date" onchange="setFootballFilter('customDate')" title="Filtrar por data específica">
+<button type="button" class="secondary" onclick="refreshFootball()" title="Recarregar jogos" style="padding:8px 12px">🔄 Actualizar</button>
+</div>
+<div id="football-content">
+<div class="row"><span class="muted">A carregar jogos...</span><span class="tag">A carregar</span></div>
+</div>
+<p class="note" style="margin-top:14px">Dados oficiais em direto via API-Football (API-Sports). Os dados só são exibidos quando confirmados pela API, sem dados fictícios ou previsões inventadas.</p>
+</div>
+</section>
+<section id="basket" class="hidden">
+<div class="card"><h2>🏀 Centro de basquetebol</h2><p class="muted">Área preparada para jogos, resultados e estatísticas.</p><div class="row"><span>Jogo de demonstração</span><span class="tag">Dados simulados</span></div><div class="row"><span>Equipa Norte × Equipa Sul</span><b>-- : --</b></div><p class="note">Não são equipas ou resultados reais. Os dados serão ligados numa próxima fase.</p></div>
+</section>
+<section id="comparar" class="hidden">
+<div class="card"><h2>📊 Comparar equipas</h2><p class="muted">Escolhe a modalidade e prepara uma comparação.</p>
+<label>Modalidade</label><select id="sport"><option>Futebol</option><option>Basquetebol</option></select>
+<label>Primeira equipa</label><select id="team1"><option>Seleccionar equipa</option><option>Equipa A (exemplo)</option><option>Equipa B (exemplo)</option></select>
+<label>Segunda equipa</label><select id="team2"><option>Seleccionar equipa</option><option>Equipa C (exemplo)</option><option>Equipa D (exemplo)</option></select>
+<div class="actions"><button onclick="compare()">Preparar comparação</button></div><p id="msg" class="note">A comparação real será activada quando ligarmos os dados e o motor estatístico.</p>
+</div>
+</section>
+<p class="note">Protótipo interactivo: os separadores e a navegação funcionam, mas ainda não existem dados desportivos reais, contas, previsões ou pagamentos. Probabilidades futuras serão estimativas incertas, nunca garantias.</p>
+</main>
+<script>
+let currentFootballFilter = 'today';
+let footballLoaded = false;
+
+function getTodayDateStr(){
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function escapeHtml(str){
+  if(str === null || str === undefined) return '';
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+async function loadFootballData(){
+  const container = document.getElementById('football-content');
+  if(!container) return;
+
+  container.innerHTML = '<div class="row"><span class="muted">A obter dados da API-Football...</span><span class="tag">A carregar</span></div>';
+
+  let queryParam = '';
+  const dateInput = document.getElementById('football-date');
+  const btnLive = document.getElementById('btn-live');
+  const btnToday = document.getElementById('btn-today');
+
+  if(currentFootballFilter === 'live'){
+    queryParam = 'live=all';
+    if(btnLive) btnLive.className = '';
+    if(btnToday) btnToday.className = 'secondary';
+  } else if(currentFootballFilter === 'customDate'){
+    const val = dateInput ? dateInput.value : '';
+    queryParam = 'date=' + (val || getTodayDateStr());
+    if(btnLive) btnLive.className = 'secondary';
+    if(btnToday) btnToday.className = 'secondary';
+  } else {
+    const today = getTodayDateStr();
+    if(dateInput) dateInput.value = today;
+    queryParam = 'date=' + today;
+    if(btnLive) btnLive.className = 'secondary';
+    if(btnToday) btnToday.className = '';
+  }
+
+  try {
+    const res = await fetch('/.netlify/functions/football?' + queryParam);
+    const data = await res.json();
+
+    if(!res.ok || (data && data.error && (!data.response || data.response.length === 0))){
+      const msg = data?.error || ('Erro no servidor (código ' + res.status + ')');
+      container.innerHTML = '<div class="row" style="color:#ff8585"><div style="display:flex;align-items:center;gap:8px"><span>⚠️</span><span>' + escapeHtml(msg) + '</span></div><span class="tag" style="border-color:#7f2323;color:#ff8585">Erro</span></div>';
+      return;
+    }
+
+    const matches = Array.isArray(data.response) ? data.response : [];
+    if(matches.length === 0){
+      const emptyMsg = currentFootballFilter === 'live'
+        ? 'Nenhum jogo de futebol a decorrer em directo neste momento.'
+        : 'Nenhum jogo encontrado para a data seleccionada (' + queryParam.replace('date=', '') + ').';
+      container.innerHTML = '<div class="row"><span class="muted">' + escapeHtml(emptyMsg) + '</span><span class="tag">0 jogos</span></div>';
+      return;
+    }
+
+    let html = '<div class="row" style="background:#1b2b35;padding:8px 12px;border-radius:8px;margin-bottom:8px"><span style="font-weight:700;color:var(--white)">Jogos oficiais confirmados</span><span class="tag">' + matches.length + ' jogo' + (matches.length === 1 ? '' : 's') + '</span></div>';
+
+    matches.forEach(item => {
+      const fixture = item.fixture || {};
+      const league = item.league || {};
+      const teams = item.teams || {};
+      const goals = item.goals || {};
+
+      const homeName = escapeHtml(teams.home?.name || 'Equipa da Casa');
+      const awayName = escapeHtml(teams.away?.name || 'Equipa Visitante');
+      const homeLogo = teams.home?.logo ? escapeHtml(teams.home.logo) : '';
+      const awayLogo = teams.away?.logo ? escapeHtml(teams.away.logo) : '';
+
+      const goalsHome = (goals.home !== null && goals.home !== undefined) ? goals.home : '-';
+      const goalsAway = (goals.away !== null && goals.away !== undefined) ? goals.away : '-';
+
+      const leagueName = escapeHtml(league.name || 'Competição');
+      const leagueCountry = league.country ? ' (' + escapeHtml(league.country) + ')' : '';
+
+      let statusBadge = fixture.status?.short || 'Agendado';
+      if(fixture.status?.elapsed){
+        statusBadge = fixture.status.elapsed + "'";
+      } else if(fixture.status?.short === 'FT'){
+        statusBadge = 'Terminado';
+      } else if(fixture.status?.short === 'HT'){
+        statusBadge = 'Intervalo';
+      } else if(fixture.status?.short === 'NS' && fixture.date){
+        try {
+          const d = new Date(fixture.date);
+          statusBadge = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (_) {}
+      }
+
+      html += '<div class="row" style="flex-wrap:wrap;gap:10px">'
+        + '<div style="display:flex;flex-direction:column;gap:4px">'
+        + '<small class="muted">' + leagueName + leagueCountry + '</small>'
+        + '<div style="display:flex;align-items:center;gap:8px;font-size:15px">'
+        + (homeLogo ? '<img src="' + homeLogo + '" alt="" width="18" height="18" style="vertical-align:middle;object-fit:contain" onerror="this.remove()">' : '')
+        + '<b>' + homeName + '</b>'
+        + '<span class="muted">×</span>'
+        + '<b>' + awayName + '</b>'
+        + (awayLogo ? '<img src="' + awayLogo + '" alt="" width="18" height="18" style="vertical-align:middle;object-fit:contain" onerror="this.remove()">' : '')
+        + '</div></div>'
+        + '<div style="display:flex;align-items:center;gap:10px">'
+        + '<span style="font-size:18px;font-weight:800;color:var(--gold)">' + goalsHome + ' : ' + goalsAway + '</span>'
+        + '<span class="tag">' + escapeHtml(statusBadge) + '</span>'
+        + '</div></div>';
+    });
+
+    container.innerHTML = html;
+  } catch(err) {
+    container.innerHTML = '<div class="row" style="color:#ff8585"><div style="display:flex;align-items:center;gap:8px"><span>⚠️</span><span>Falha de ligação ao servidor. Tente novamente.</span></div><span class="tag" style="border-color:#7f2323;color:#ff8585">Erro</span></div>';
+  }
+}
+
+function setFootballFilter(type){
+  currentFootballFilter = type;
+  loadFootballData();
+}
+
+function refreshFootball(){
+  loadFootballData();
+}
+
+function show(id,btn){
+  ['inicio','futebol','basket','comparar'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(id === 'futebol' && !footballLoaded){
+    footballLoaded = true;
+    const dateInput = document.getElementById('football-date');
+    if(dateInput && !dateInput.value) dateInput.value = getTodayDateStr();
+    loadFootballData();
+  }
+}
+
+function compare(){
+  let a=document.getElementById('team1').value,b=document.getElementById('team2').value;
+  document.getElementById('msg').textContent=(a.includes('Seleccionar')||b.includes('Seleccionar'))?'Selecciona as duas equipas para continuar.':'Equipas seleccionadas. A comparação estatística ficará disponível quando ligarmos os dados reais.';
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const dateInput = document.getElementById('football-date');
+  if(dateInput && !dateInput.value) dateInput.value = getTodayDateStr();
+});
+</script>
+</body></html>
